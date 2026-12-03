@@ -51,6 +51,7 @@ return {
                 { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
                 { '<leader>r', group = '[R]ename & [R]eplace' },
                 { '<leader>b', group = '[B]uffer' },
+                { '<leader>m', group = '[M]essages' },
                 { '<leader>n', group = '[N]eogen' },
                 { '<leader>k', group = 'Rust' },
                 { '<leader>R', group = '[R]emote (sshfs + LSP)' },

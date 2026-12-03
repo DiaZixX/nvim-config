@@ -48,10 +48,12 @@ vim.list_extend(plugins, require 'plugins.devcontainer')
 vim.list_extend(plugins, require 'plugins.remote')
 
 -- ===============================
--- UI / Bufferline
+-- UI / Statusline / Cmdline / Bufferline
 -- ===============================
 vim.list_extend(plugins, require 'plugins.ui')
 vim.list_extend(plugins, require 'plugins.colors')
+vim.list_extend(plugins, require 'plugins.lualine')
+vim.list_extend(plugins, require 'plugins.cmdline')
 
 -- ===============================
 -- Git / Version control

@@ -25,6 +25,7 @@ return {
                 'markdown_inline',
                 'python',
                 'query',
+                'regex', -- coloration des recherches dans noice
                 'rust',
                 'toml',
                 'vim',

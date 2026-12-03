@@ -447,6 +447,15 @@ ad/id  → number          au/iu  → function call args
 ag/ig  → entire buffer
 ```
 
+### Command line (noice + native completion)
+```
+Tab / S-Tab   → Next / previous suggestion
+C-y           → Accept without running      C-e    → Close menu
+Enter         → Run the line as shown       S-Enter → Output in a window
+<leader>mh    → Message history             <leader>ml → Last message
+<leader>md    → Dismiss notifications
+```
+
 ### Function Keys - Debug
 ```
 F1  → Step Into         F5  → Start/Continue
@@ -485,7 +494,7 @@ F3  → Step Out
 | `telescope.nvim` | Fuzzy finder |
 | `neo-tree.nvim` | File explorer |
 | `bufferline.nvim` | Buffer management UI |
-| `mini.nvim` | mini.ai (text objects) + mini.surround + mini.statusline |
+| `mini.nvim` | mini.ai (text objects) + mini.surround |
 | `nvim-dap` + `nvim-dap-ui` | Debugger |
 | `Comment.nvim` | Comments |
 | `neogen` | Documentation generation |
@@ -495,6 +504,8 @@ F3  → Step Out
 | `which-key.nvim` | Keymap discovery |
 | `monokai-pro.nvim` | Colorscheme |
 | `fidget.nvim` | LSP progress UI |
+| `lualine.nvim` | Statusline (LazyVim style) |
+| `noice.nvim` + `nvim-notify` | Command line, messages and notifications |
 
 ---
 
