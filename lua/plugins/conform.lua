@@ -35,6 +35,7 @@ return {
                 cpp = { 'clang-format' },
                 python = { 'isort', 'black' },
                 tex = { 'latexindent' },
+                rust = { 'rustfmt', lsp_format = 'fallback' },
                 -- You can add JS/TS formatters here if needed
                 -- javascript = { "prettierd", "prettier", stop_after_first = true },
             },

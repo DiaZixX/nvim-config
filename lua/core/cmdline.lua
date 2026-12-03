@@ -8,4 +8,4 @@ vim.api.nvim_create_autocmd('CmdlineChanged', {
         vim.fn.wildtrigger()
     end, -- suggestions pendant la frappe
 })
-vim.o.cmdheight = 0 -- la ligne n'apparaît que lorsqu'elle sert
+vim.o.cmdheight = 1 -- la ligne n'apparaît que lorsqu'elle sert

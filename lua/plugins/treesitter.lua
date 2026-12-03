@@ -11,8 +11,24 @@ return {
         config = function()
             -- install() ignore les parsers déjà présents
             require('nvim-treesitter').install {
-                'bash', 'c', 'cpp', 'diff', 'html', 'java', 'json', 'latex', 'lua', 'luadoc',
-                'markdown', 'markdown_inline', 'python', 'query', 'rust', 'vim', 'vimdoc',
+                'bash',
+                'c',
+                'cpp',
+                'diff',
+                'html',
+                'java',
+                'json',
+                'latex',
+                'lua',
+                'luadoc',
+                'markdown',
+                'markdown_inline',
+                'python',
+                'query',
+                'rust',
+                'toml',
+                'vim',
+                'vimdoc',
             }
 
             vim.api.nvim_create_autocmd('FileType', {
@@ -20,7 +36,7 @@ return {
                 callback = function(ev)
                     local lang = vim.treesitter.language.get_lang(ev.match)
                     -- latex : on laisse la coloration à VimTeX
-                    if not lang or lang == 'latex' or not vim.treesitter.language.add(lang) then
+                    if not lang or not vim.treesitter.language.add(lang) then
                         return
                     end
                     vim.treesitter.start(ev.buf, lang)

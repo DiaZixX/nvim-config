@@ -87,20 +87,6 @@ return {
                     },
                 },
                 cobol_ls = {},
-                rust_analyzer = {
-                    settings = {
-                        ['rust-analyzer'] = {
-                            -- diagnostics = {
-                            -- disabled = { 'inactive_code' },
-                            -- },
-                            cargo = {
-                                buildScripts = { enable = true },
-                                noDefaultFeatures = true,
-                            },
-                            procMacro = { enable = true },
-                        },
-                    },
-                },
                 lua_ls = {
                     settings = {
                         Lua = {
@@ -149,7 +135,8 @@ return {
 
             require('mason-lspconfig').setup {
                 ensure_installed = {},
-                automatic_enable = { exclude = { 'jdtls' } }, -- jdtls est géré par nvim-jdtls
+                -- jdtls est géré par nvim-jdtls, rust_analyzer par rustaceanvim
+                automatic_enable = { exclude = { 'jdtls', 'rust_analyzer' } },
             }
 
             -- ========================================
