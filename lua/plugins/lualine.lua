@@ -12,6 +12,19 @@ return {
             else
                 vim.o.laststatus = 0 -- pas de barre sur l'écran d'accueil
             end
+
+            -- Redessine la barre dès le changement de mode. À déclarer ici, avant le
+            -- chargement de which-key : son menu (ouvert dès le mode visuel) bloque les
+            -- autocommandes suivantes et la barre resterait sur NORMAL
+            vim.api.nvim_create_autocmd('ModeChanged', {
+                group = vim.api.nvim_create_augroup('user-lualine-mode', { clear = true }),
+                callback = function()
+                    if package.loaded['lualine'] then
+                        require('lualine').refresh { force = true, place = { 'statusline' } }
+                        vim.cmd.redrawstatus()
+                    end
+                end,
+            })
         end,
         opts = function()
             local util = require 'util.lualine'
@@ -32,7 +45,7 @@ return {
 
             return {
                 options = {
-                    theme = 'auto',
+                    theme = util.theme(), -- couleurs selon le mode
                     globalstatus = true,
                 },
                 sections = {

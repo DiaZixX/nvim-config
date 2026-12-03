@@ -3,6 +3,44 @@
 
 local M = {}
 
+-- Mélange deux couleurs '#rrggbb' : ratio = part de la première
+local function blend(color, background, ratio)
+    local result = '#'
+    for i = 2, 6, 2 do
+        local a = tonumber(color:sub(i, i + 1), 16)
+        local b = tonumber(background:sub(i, i + 1), 16)
+        result = result .. string.format('%02x', math.floor(a * ratio + b * (1 - ratio) + 0.5))
+    end
+    return result
+end
+
+-- Thème monokai-pro dont toute la barre change de couleur avec le mode
+function M.theme()
+    if not (vim.g.colors_name or ''):match '^monokai%-pro' then
+        return 'auto' -- autre colorscheme : thème par défaut
+    end
+
+    local theme = vim.deepcopy(require 'lualine.themes.monokai-pro')
+    local colors = require('monokai-pro').get_scheme().base
+    local base = theme.normal.c
+
+    -- COMMAND et TERMINAL ont leur propre couleur ("blue" est l'orange de monokai-pro)
+    local accents = { command = colors.red, terminal = colors.cyan }
+    for mode, color in pairs(accents) do
+        theme[mode] = { a = { bg = color, fg = colors.black }, b = { bg = colors.dimmed5, fg = color } }
+    end
+
+    -- Teinte du centre de la barre ; le mode NORMAL reste neutre
+    for _, mode in ipairs { 'insert', 'visual', 'replace', 'command', 'terminal' } do
+        local section = { bg = blend(theme[mode].a.bg, base.bg, 0.2), fg = base.fg }
+        theme[mode].a.gui = 'bold'
+        theme[mode].c = section
+        theme[mode].x = section
+    end
+
+    return theme
+end
+
 -- Couleur (foreground) d'un groupe de highlight, pour suivre le colorscheme
 function M.fg(group)
     return function()
