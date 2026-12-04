@@ -25,7 +25,6 @@ return {
             require('bufferline').setup {
                 options = {
                     mode = 'buffers',
-                    numbers = 'ordinal', -- le chiffre à taper après <leader>b
                     separator_style = 'slope', -- slope | slant
                     themable = true,
                     show_buffer_close_icons = false,
