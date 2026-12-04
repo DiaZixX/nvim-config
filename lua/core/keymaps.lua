@@ -11,6 +11,12 @@ keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlight
 keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror message' })
 keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
+-- ===== Formatage =====
+keymap.set('n', '<leader>tf', function()
+    vim.g.disable_autoformat = not vim.g.disable_autoformat
+    vim.notify('Formatage à l\'enregistrement : ' .. (vim.g.disable_autoformat and 'désactivé' or 'activé'))
+end, { desc = '[T]oggle [F]ormat on save' })
+
 -- ===== Terminal =====
 -- Exit terminal mode in the builtin terminal with a shortcut
 -- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
