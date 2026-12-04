@@ -146,7 +146,9 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 | `<leader>b>` | Normal | [B]uffer Move [>] Right |
 | `<leader>b<` | Normal | [B]uffer Move [<] Left |
 | `<leader>bf` | Normal | [B]uffer Toggle [F]ix (Pin) |
-| `<leader>bd` | Normal | [B]uffer [D]elete current |
+| `<leader>bd` | Normal | [B]uffer [D]elete current (keeps splits) |
+| `<leader>bo` | Normal | [B]uffer close [O]thers |
+| `<S-h>` / `<S-l>` | Normal | Previous / next buffer |
 
 ---
 
@@ -522,7 +524,7 @@ F3  → Step Out
 - Leader Key: `<Space>` is set as the leader key
 - Nerd Font: Some icons require Nerd Font to be installed
 - Which-Key: Press `<leader>` or `s` and wait to see available keymaps
-- Buffer Delete: Switches to previous buffer before deleting to avoid Neo-tree expanding
+- Buffer Delete: `mini.bufremove` keeps the window layout
 - Neo-tree Toggle: `\` opens/closes the panel without stealing focus
 - Surround: `search_method = 'cover_or_nearest'` — finds the nearest surrounding even if the cursor is not directly on it
 - Text Objects: `f`, `c`, `o` require a treesitter parser installed for the current language

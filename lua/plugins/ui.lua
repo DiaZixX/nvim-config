@@ -25,6 +25,7 @@ return {
             require('bufferline').setup {
                 options = {
                     mode = 'buffers',
+                    numbers = 'ordinal', -- le chiffre à taper après <leader>b
                     separator_style = 'slope', -- slope | slant
                     themable = true,
                     show_buffer_close_icons = false,
@@ -54,13 +55,6 @@ return {
                         },
                     },
 
-                    -- Hover
-                    hover = {
-                        enabled = true,
-                        delay = 200,
-                        reveal = { 'close' },
-                    },
-
                     -- Naming & sorting
                     truncate_names = true,
                     max_name_length = 18,
@@ -79,6 +73,9 @@ return {
 
             -- Keymaps (Kickstart style)
             local map = vim.keymap.set
+            map('n', '<S-h>', '<Cmd>BufferLineCyclePrev<CR>', { desc = 'Buffer précédent' })
+            map('n', '<S-l>', '<Cmd>BufferLineCycleNext<CR>', { desc = 'Buffer suivant' })
+            map('n', '<leader>bo', '<Cmd>BufferLineCloseOthers<CR>', { desc = '[B]uffer close [O]thers' })
             map('n', '<leader>bp', '<Cmd>BufferLinePick<CR>', { desc = '[B]uffer [P]ick' })
             map('n', '<leader>bc', '<Cmd>BufferLinePickClose<CR>', { desc = '[B]uffer [C]lose (pick)' })
             map('n', '<leader>bn', '<Cmd>BufferLineCycleNext<CR>', { desc = '[B]uffer [N]ext' })
@@ -89,15 +86,10 @@ return {
             for i = 1, 9 do
                 map('n', '<leader>b' .. i, '<Cmd>BufferLineGoToBuffer ' .. i .. '<CR>', { desc = '[B]uffer go to [' .. i .. ']' })
             end
+            -- mini.bufremove ferme le buffer sans toucher aux splits
             map('n', '<leader>bd', function()
-                local bufs = vim.fn.getbufinfo { buflisted = 1 }
-                if #bufs > 1 then
-                    vim.cmd 'bprevious'
-                else
-                    vim.cmd 'enew' -- buffer vide si aucun autre
-                end
-                vim.cmd 'bdelete #'
-            end, { noremap = true, silent = true, desc = '[B]uffer [D]elete current' })
+                require('mini.bufremove').delete()
+            end, { desc = '[B]uffer [D]elete current' })
         end,
     },
 }
