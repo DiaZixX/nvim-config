@@ -236,7 +236,7 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 | Keymap | Context | Description |
 |--------|---------|-------------|
 | `<CR>` | Neo-tree | Open file in buffer |
-| `<Tab>` | Neo-tree | Open file in new tab |
+| `t` | Neo-tree | Open file in new tab |
 | `hs` | Neo-tree | Open [H]orizontal [S]plit |
 | `vs` | Neo-tree | Open [V]ertical [S]plit |
 
