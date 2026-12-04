@@ -63,11 +63,6 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 |--------|------|-------------|
 | `\` | Normal | Toggle Neo-tree panel (open/close without focusing) |
 
-### Buffer Operations
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>x` | Normal | Delete current buffer (switches to previous buffer first) |
-
 ### Optional (hjkl Training)
 | Keymap | Mode | Description |
 |--------|------|-------------|
@@ -86,14 +81,14 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 | Keymap | Mode | Description |
 |--------|------|-------------|
 | `gd` | Normal | [G]oto [D]efinition (Telescope) |
-| `gr` | Normal | [G]oto [R]eferences (Telescope) |
-| `gI` | Normal | [G]oto [I]mplementation (Telescope) |
+| `grr` | Normal | [G]oto [R]eferences (Telescope) |
+| `gri` | Normal | [G]oto [I]mplementation (Telescope) |
 | `gD` | Normal | [G]oto [D]eclaration |
 
 ### Type & Symbol Information
 | Keymap | Mode | Description |
 |--------|------|-------------|
-| `<leader>D` | Normal | Type [D]efinition (Telescope) |
+| `grt` | Normal | Type [D]efinition (Telescope) |
 | `<leader>ds` | Normal | [D]ocument [S]ymbols (Telescope) |
 | `<leader>ws` | Normal | [W]orkspace [S]ymbols (Telescope) |
 
@@ -185,12 +180,10 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 ### Toggle Comments
 | Keymap | Mode | Description |
 |--------|------|-------------|
-| `<leader>cc` | Normal | Toggle line [C]omment |
-| `<leader>cb` | Normal | Toggle [B]lock comment |
-| `<leader>cc` | Normal, Operator | [C]omment operator (e.g., `<leader>cc3j`) |
-| `<leader>cb` | Normal, Operator | [B]lock comment operator |
-| `<leader>cc` | Visual | Toggle linewise comment (visual) |
-| `<leader>cb` | Visual | Toggle blockwise comment (visual) |
+| `<leader>cc` | Normal, Visual | Toggle line [C]omment (`//` in C) |
+| `<leader>cb` | Normal, Visual | Toggle [B]lock comment (`/* */` in C) |
+| `gc{motion}` | Normal | Line comment operator (e.g. `gc3j`) |
+| `gb{motion}` | Normal | Block comment operator |
 
 ### Insert Comments
 | Keymap | Mode | Description |
@@ -257,6 +250,20 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 | Keymap | Mode | Description |
 |--------|------|-------------|
 | `<leader>f` | Normal, Visual | [F]ormat buffer |
+| `<leader>tf` | Normal | [T]oggle [F]ormat on save |
+
+---
+
+## Git Hunks (gitsigns)
+
+*Location: `lua/plugins/git.lua`*
+
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `]h` / `[h` | Normal | Next / previous hunk |
+| `<leader>hs` | Normal, Visual | Stage hunk (again to unstage) |
+| `<leader>hr` | Normal, Visual | Reset hunk |
+| `<leader>hp` | Normal | Preview hunk |
 
 ---
 
@@ -267,7 +274,7 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 ### Context Navigation
 | Keymap | Mode | Description |
 |--------|------|-------------|
-| `[c` | Normal | Jump to context (sticky header) |
+| `[C` | Normal | Jump to context (sticky header) |
 
 ---
 
@@ -393,8 +400,8 @@ dr  → Open REPL              dl  → Run Last
 
 ### `<leader>c*` - Code & Comments
 ```
-cc  → Comment Line/operator  ca  → Code Action
-cb  → Comment Block/operator
+cc  → Comment Line           ca  → Code Action
+cb  → Comment Block
 cO  → Comment Above          co  → Comment Below
 cA  → Comment End of Line
 ```
@@ -417,6 +424,7 @@ ra  → Replace All occurrences (current line / selection)
 ```
 th  → Toggle Inlay Hints
 tb  → Toggle Git Blame
+tf  → Toggle Format on save
 ```
 
 ### `<leader>w*` - Workspace
@@ -426,8 +434,9 @@ ws  → Workspace Symbols
 
 ### `g*` - Go to (LSP)
 ```
-gd  → Definition        gr  → References
-gI  → Implementation    gD  → Declaration
+gd  → Definition        grr → References
+gri → Implementation    gD  → Declaration
+grt → Type definition
 ```
 
 ### `s*` - Surround (mini.surround)
@@ -468,17 +477,6 @@ F3  → Step Out
 <C-h>  → Left           <C-l>  → Right
 <C-j>  → Down           <C-k>  → Up
 ```
-
----
-
-## Statistics
-
-- Total Keymaps: ~80 keymaps
-- Leader Prefixes Used: 9 (`s, b, d, c, n, t, w, r, h`)
-- Function Keys: 5 (F1-F3, F5, F7)
-- Surround operators: 6 (`sa, sd, sr, sf, sF, sh`) + next/last suffixes
-- Text objects: 13 (`f, c, o, t, d, u, g` + builtins)
-- Most Used Prefix: `<leader>s*` (Search - 12 keymaps)
 
 ---
 
