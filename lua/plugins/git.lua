@@ -18,10 +18,29 @@ return {
                 virt_text_pos = 'eol', -- position : 'eol' | 'overlay' | 'right_align'
             },
             on_attach = function(bufnr)
-                vim.keymap.set('n', '<leader>tb', require('gitsigns').toggle_current_line_blame, {
-                    buffer = bufnr,
-                    desc = '[T]oggle git [B]lame line',
-                })
+                local gs = require 'gitsigns'
+                local function map(mode, lhs, rhs, desc)
+                    vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+                end
+                -- Sélection visuelle : n'agir que sur les lignes choisies
+                local function on_selection(action)
+                    return function()
+                        action { vim.fn.line '.', vim.fn.line 'v' }
+                    end
+                end
+
+                map('n', ']h', function()
+                    gs.nav_hunk 'next'
+                end, 'Hunk suivant')
+                map('n', '[h', function()
+                    gs.nav_hunk 'prev'
+                end, 'Hunk précédent')
+                map('n', '<leader>hs', gs.stage_hunk, 'Git: [S]tage / unstage hunk')
+                map('n', '<leader>hr', gs.reset_hunk, 'Git: [R]eset hunk')
+                map('x', '<leader>hs', on_selection(gs.stage_hunk), 'Git: [S]tage la sélection')
+                map('x', '<leader>hr', on_selection(gs.reset_hunk), 'Git: [R]eset la sélection')
+                map('n', '<leader>hp', gs.preview_hunk, 'Git: [P]review hunk')
+                map('n', '<leader>tb', gs.toggle_current_line_blame, '[T]oggle git [B]lame line')
             end,
         },
     },
