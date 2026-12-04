@@ -28,8 +28,8 @@ return {
                     block = '<leader>cb', -- Toggle block comment
                 },
                 opleader = {
-                    line = '<leader>cc', -- Opérateur pour commenter (ex: <leader>c3j pour 3 lignes)
-                    block = '<leader>cb', -- Opérateur pour block comment
+                    line = 'gc', -- Opérateur (ex: gc3j, gcap)
+                    block = 'gb', -- Opérateur bloc (ex: gbap)
                 },
 
                 -- Mappings additionnels
@@ -45,6 +45,10 @@ return {
                     extra = true,
                 },
             }
+
+            -- Les mêmes raccourcis <leader> en mode visuel
+            vim.keymap.set('x', '<leader>cc', '<Plug>(comment_toggle_linewise_visual)', { desc = 'Comment toggle linewise' })
+            vim.keymap.set('x', '<leader>cb', '<Plug>(comment_toggle_blockwise_visual)', { desc = 'Comment toggle blockwise' })
         end,
     },
 }
