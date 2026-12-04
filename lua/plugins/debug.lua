@@ -1,5 +1,5 @@
 -- lua/plugins/debug.lua
--- DAP configuration for Go, Python, C/C++ with UI and keymaps
+-- DAP configuration for Python, C/C++ with UI and keymaps
 
 return {
     {
@@ -9,7 +9,6 @@ return {
             'nvim-neotest/nvim-nio', -- requis par nvim-dap-ui
             'williamboman/mason.nvim',
             'jay-babu/mason-nvim-dap.nvim',
-            'leoluz/nvim-dap-go',
         },
         keys = {
             {
@@ -83,7 +82,7 @@ return {
             -- Mason-nvim-dap setup
             require('mason-nvim-dap').setup {
                 automatic_installation = true,
-                ensure_installed = { 'delve', 'codelldb', 'python' },
+                ensure_installed = { 'codelldb', 'python' },
                 handlers = {}, -- déclare les adapters (codelldb, python...)
             }
 
@@ -119,13 +118,6 @@ return {
             dap.listeners.after.event_initialized['dapui_config'] = dapui.open
             dap.listeners.before.event_terminated['dapui_config'] = dapui.close
             dap.listeners.before.event_exited['dapui_config'] = dapui.close
-
-            -- Golang config
-            require('dap-go').setup {
-                delve = {
-                    detached = vim.uv.os_uname().sysname ~= 'Windows_NT',
-                },
-            }
 
             -- Python config
             dap.configurations.python = {
