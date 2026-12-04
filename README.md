@@ -61,7 +61,7 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 ### File Explorer
 | Keymap | Mode | Description |
 |--------|------|-------------|
-| `\` | Normal | Toggle Neo-tree panel (open/close without focusing) |
+| `\` | Normal | Toggle Neo-tree panel (open and focus, or close) |
 
 ### Optional (hjkl Training)
 | Keymap | Mode | Description |
@@ -232,7 +232,9 @@ Neovim configuration built from scratch with light inspiration from kickstart.nv
 ### Neo-tree Controls
 | Keymap | Mode | Description |
 |--------|------|-------------|
-| `\` | Normal | Toggle Neo-tree (open/close without focusing) |
+| `\` | Normal | Toggle Neo-tree (open and focus, or close) |
+| `<leader>o` | Normal | Focus Neo-tree |
+| `<leader>gs` | Normal | [G]it [S]tatus (floating) |
 
 ### Inside Neo-tree Window
 | Keymap | Context | Description |
@@ -525,7 +527,7 @@ F3  → Step Out
 - Nerd Font: Some icons require Nerd Font to be installed
 - Which-Key: Press `<leader>` or `s` and wait to see available keymaps
 - Buffer Delete: `mini.bufremove` keeps the window layout
-- Neo-tree Toggle: `\` opens/closes the panel without stealing focus
+- Neo-tree Toggle: `\` opens and focuses the panel, or closes it
 - Surround: `search_method = 'cover_or_nearest'` — finds the nearest surrounding even if the cursor is not directly on it
 - Text Objects: `f`, `c`, `o` require a treesitter parser installed for the current language
 
