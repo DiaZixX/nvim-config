@@ -5,20 +5,11 @@ return {
     {
         'numToStr/Comment.nvim',
         event = { 'BufReadPre', 'BufNewFile' },
-        dependencies = {
-            'JoosepAlviste/nvim-ts-context-commentstring', -- Détection intelligente du type de commentaire (TSX, Vue, etc.)
-        },
         config = function()
-            -- Configuration de nvim-ts-context-commentstring pour les langages avec plusieurs syntaxes
-            require('ts_context_commentstring').setup {
-                enable_autocmd = false, -- Désactiver l'autocommand car Comment.nvim le gère
-            }
-
+            -- Pas de pre_hook ts_context_commentstring : il impose /* */ en C.
+            -- Comment.nvim choisit seul : // pour les lignes, /* */ pour les blocs.
             -- Configuration de Comment.nvim
             require('Comment').setup {
-                -- Intégration avec nvim-ts-context-commentstring
-                pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
-
                 -- Hook appelé après le toggle (rien par défaut)
                 post_hook = function() end,
 
@@ -55,13 +46,5 @@ return {
                 },
             }
         end,
-    },
-
-    {
-        'JoosepAlviste/nvim-ts-context-commentstring',
-        lazy = true,
-        opts = {
-            enable_autocmd = false,
-        },
     },
 }
