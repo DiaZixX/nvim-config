@@ -44,7 +44,9 @@ return {
             spec = {
                 -- Leader groups
                 { '<leader>c', group = '[C]ode', mode = { 'n' } },
-                { '<leader>d', group = '[D]ocument' },
+                { '<leader>d', group = '[D]ebug / [D]ocument' },
+                { '<leader>D', group = '[D]evcontainer' },
+                { '<leader>g', group = '[G]it' },
                 { '<leader>s', group = '[S]earch' },
                 { '<leader>w', group = '[W]orkspace' },
                 { '<leader>t', group = '[T]oggle' },
