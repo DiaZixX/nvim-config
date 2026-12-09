@@ -119,6 +119,44 @@ return {
                     suffix_next = 'n',
                 },
             }
+
+            -- ===== mini.indentscope =====
+            -- Met en surbrillance le scope d'indentation courant (bloc / fonction)
+            --
+            -- Bonus : ii / ai (text objects), [i / ]i (début / fin du scope)
+            local indentscope = require 'mini.indentscope'
+            indentscope.setup {
+                symbol = '│',
+                options = { try_as_border = true },
+                draw = {
+                    delay = 0,
+                    animation = indentscope.gen_animation.none(),
+                },
+            }
+
+            -- Couleur dérivée du thème courant : on prend le fg du premier groupe défini
+            -- local function set_indentscope_hl()
+            --     for _, group in ipairs { 'String', 'DiagnosticWarn', 'WarningMsg', 'CursorLineNr' } do
+            --         local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+            --         if hl.fg then
+            --             vim.api.nvim_set_hl(0, 'MiniIndentscopeSymbol', { fg = hl.fg, bold = true })
+            --             return
+            --         end
+            --     end
+            -- end
+            -- set_indentscope_hl()
+            -- vim.api.nvim_create_autocmd('ColorScheme', {
+            --     group = vim.api.nvim_create_augroup('MiniIndentscopeHl', { clear = true }),
+            --     callback = set_indentscope_hl,
+            -- })
+
+            -- -- Désactiver dans les buffers spéciaux
+            -- vim.api.nvim_create_autocmd('FileType', {
+            --     pattern = { 'help', 'neo-tree', 'lazy', 'mason', 'dashboard', 'TelescopePrompt', 'checkhealth' },
+            --     callback = function()
+            --         vim.b.miniindentscope_disable = true
+            --     end,
+            -- })
         end,
     },
 }
