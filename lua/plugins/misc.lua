@@ -134,29 +134,38 @@ return {
                 },
             }
 
-            -- Couleur dérivée du thème courant : on prend le fg du premier groupe défini
-            -- local function set_indentscope_hl()
-            --     for _, group in ipairs { 'String', 'DiagnosticWarn', 'WarningMsg', 'CursorLineNr' } do
-            --         local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
-            --         if hl.fg then
-            --             vim.api.nvim_set_hl(0, 'MiniIndentscopeSymbol', { fg = hl.fg, bold = true })
-            --             return
-            --         end
-            --     end
-            -- end
-            -- set_indentscope_hl()
-            -- vim.api.nvim_create_autocmd('ColorScheme', {
-            --     group = vim.api.nvim_create_augroup('MiniIndentscopeHl', { clear = true }),
-            --     callback = set_indentscope_hl,
-            -- })
+            -- Couleur du scope : décommente UNE seule ligne.
+            -- NB : monokai-pro applique ses propres couleurs mini.* à VimEnter (en orange),
+            -- donc on réapplique la nôtre après VimEnter et après chaque :colorscheme.
+            local function set_indentscope_hl()
+                local set = vim.api.nvim_set_hl
 
-            -- -- Désactiver dans les buffers spéciaux
-            -- vim.api.nvim_create_autocmd('FileType', {
-            --     pattern = { 'help', 'neo-tree', 'lazy', 'mason', 'dashboard', 'TelescopePrompt', 'checkhealth' },
-            --     callback = function()
-            --         vim.b.miniindentscope_disable = true
-            --     end,
-            -- })
+                -- set(0, 'MiniIndentscopeSymbol', { fg = '#ffd866', bold = true }) -- jaune
+                -- set(0, 'MiniIndentscopeSymbol', { fg = '#ff6188', bold = true }) -- rouge
+                -- set(0, 'MiniIndentscopeSymbol', { fg = '#a9dc76', bold = true }) -- vert
+
+                -- Ou lié à un groupe du thème :
+                set(0, 'MiniIndentscopeSymbol', { link = 'String' })
+                -- set(0, 'MiniIndentscopeSymbol', { link = 'DiagnosticWarn' })
+                -- set(0, 'MiniIndentscopeSymbol', { link = 'DiagnosticError' })
+                -- set(0, 'MiniIndentscopeSymbol', { link = 'DiagnosticOk' })
+            end
+            set_indentscope_hl()
+            local indentscope_group = vim.api.nvim_create_augroup('MiniIndentscopeHl', { clear = true })
+            vim.api.nvim_create_autocmd({ 'VimEnter', 'ColorScheme' }, {
+                group = indentscope_group,
+                callback = function()
+                    vim.schedule(set_indentscope_hl) -- après les handlers de monokai-pro
+                end,
+            })
+
+            -- Désactiver dans les buffers spéciaux
+            vim.api.nvim_create_autocmd('FileType', {
+                pattern = { 'help', 'neo-tree', 'lazy', 'mason', 'dashboard', 'TelescopePrompt', 'checkhealth' },
+                callback = function()
+                    vim.b.miniindentscope_disable = true
+                end,
+            })
         end,
     },
 }
