@@ -145,7 +145,9 @@ return {
                 -- set(0, 'MiniIndentscopeSymbol', { fg = '#a9dc76', bold = true }) -- vert
 
                 -- Ou lié à un groupe du thème :
-                set(0, 'MiniIndentscopeSymbol', { link = 'String' })
+                -- set(0, 'MiniIndentscopeSymbol', { link = 'String' })
+                set(0, 'MiniIndentscopeSymbol', { link = 'Comment' })
+                --set(0, 'MiniIndentscopeSymbol', { link = 'LineNr' })
                 -- set(0, 'MiniIndentscopeSymbol', { link = 'DiagnosticWarn' })
                 -- set(0, 'MiniIndentscopeSymbol', { link = 'DiagnosticError' })
                 -- set(0, 'MiniIndentscopeSymbol', { link = 'DiagnosticOk' })
