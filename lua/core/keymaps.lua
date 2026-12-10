@@ -9,12 +9,12 @@ keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlight
 -- ===== Diagnostics =====
 -- [d et ]d sont natifs ; le flottant est réglé dans vim.diagnostic.config (lsp.lua)
 keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror message' })
-keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Diagnostics dans la location list ([Q])' })
 
 -- ===== Formatage =====
 keymap.set('n', '<leader>tf', function()
     vim.g.disable_autoformat = not vim.g.disable_autoformat
-    vim.notify('Formatage à l\'enregistrement : ' .. (vim.g.disable_autoformat and 'désactivé' or 'activé'))
+    vim.notify("Formatage à l'enregistrement : " .. (vim.g.disable_autoformat and 'désactivé' or 'activé'))
 end, { desc = '[T]oggle [F]ormat on save' })
 
 -- ===== Terminal =====

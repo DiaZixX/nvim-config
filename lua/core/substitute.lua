@@ -1,4 +1,4 @@
--- lua/plugins/substitute.lua
+-- lua/core/substitute.lua
 -- Keymaps pour substitution de mots sur ligne(s)
 
 local function substitute_word()
@@ -16,7 +16,7 @@ local function substitute_word()
     local escaped_replacement = vim.fn.escape(replacement, '/\\&~')
 
     local line = vim.fn.line '.'
-    vim.cmd(line .. 's/\\V\\<' .. escaped_target .. '\\>/' .. escaped_replacement .. '/g')
+    vim.cmd(line .. 's/\\V\\<' .. escaped_target .. '\\>/' .. escaped_replacement .. '/ge')
 end
 
 local function substitute_word_all()
@@ -34,7 +34,7 @@ local function substitute_word_all()
     local escaped_replacement = vim.fn.escape(replacement, '/\\&~')
 
     local line = vim.fn.line '.'
-    vim.cmd(line .. 's/\\V' .. escaped_target .. '/' .. escaped_replacement .. '/g')
+    vim.cmd(line .. 's/\\V' .. escaped_target .. '/' .. escaped_replacement .. '/ge')
 end
 
 vim.keymap.set('n', '<leader>rw', substitute_word, {
@@ -49,7 +49,7 @@ vim.keymap.set('n', '<leader>ra', substitute_word_all, {
     silent = true,
 })
 
-vim.keymap.set('v', '<leader>rw', function()
+vim.keymap.set('x', '<leader>rw', function()
     local target = vim.fn.expand '<cword>'
     if target == '' then
         return
@@ -61,10 +61,10 @@ vim.keymap.set('v', '<leader>rw', function()
     local et = vim.fn.escape(target, '/\\')
     local er = vim.fn.escape(replacement, '/\\&~')
     vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<Esc>', true, false, true), 'x', false)
-    vim.cmd("'<,'>s/\\V\\<" .. et .. '\\>/' .. er .. '/g')
+    vim.cmd("'<,'>s/\\V\\<" .. et .. '\\>/' .. er .. '/ge')
 end, { desc = '[R]eplace [W]ord under cursor (selection)', noremap = true, silent = true })
 
-vim.keymap.set('v', '<leader>ra', function()
+vim.keymap.set('x', '<leader>ra', function()
     local target = vim.fn.input 'Mot cible: '
     if target == '' then
         return
@@ -76,7 +76,5 @@ vim.keymap.set('v', '<leader>ra', function()
     local et = vim.fn.escape(target, '/\\')
     local er = vim.fn.escape(replacement, '/\\&~')
     vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<Esc>', true, false, true), 'x', false)
-    vim.cmd("'<,'>s/\\V" .. et .. '/' .. er .. '/g')
+    vim.cmd("'<,'>s/\\V" .. et .. '/' .. er .. '/ge')
 end, { desc = '[R]eplace [A]ll (selection)', noremap = true, silent = true })
-
-return {}

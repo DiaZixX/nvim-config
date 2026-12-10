@@ -10,9 +10,6 @@ return {
             -- Comment.nvim choisit seul : // pour les lignes, /* */ pour les blocs.
             -- Configuration de Comment.nvim
             require('Comment').setup {
-                -- Hook appelé après le toggle (rien par défaut)
-                post_hook = function() end,
-
                 -- Ajout d'espace après le symbole de commentaire
                 padding = true,
 
@@ -49,6 +46,9 @@ return {
             -- Les mêmes raccourcis <leader> en mode visuel
             vim.keymap.set('x', '<leader>cc', '<Plug>(comment_toggle_linewise_visual)', { desc = 'Comment toggle linewise' })
             vim.keymap.set('x', '<leader>cb', '<Plug>(comment_toggle_blockwise_visual)', { desc = 'Comment toggle blockwise' })
+
+            -- `gcc` (natif) donnerait /* */ en C : on l'aligne sur <leader>cc
+            vim.keymap.set('n', 'gcc', '<leader>cc', { remap = true, desc = 'Comment toggle current line' })
         end,
     },
 }

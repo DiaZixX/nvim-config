@@ -36,8 +36,9 @@ return {
                 group = vim.api.nvim_create_augroup('user-treesitter', { clear = true }),
                 callback = function(ev)
                     local lang = vim.treesitter.language.get_lang(ev.match)
-                    -- latex : on laisse la coloration à VimTeX
-                    if not lang or not vim.treesitter.language.add(lang) then
+                    -- latex : on laisse la coloration à VimTeX (ses imaps et text
+                    -- objects de maths reposent sur sa propre syntaxe)
+                    if not lang or lang == 'latex' or not vim.treesitter.language.add(lang) then
                         return
                     end
                     vim.treesitter.start(ev.buf, lang)

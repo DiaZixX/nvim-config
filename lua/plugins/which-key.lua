@@ -7,6 +7,11 @@ return {
         event = 'VimEnter', -- load after Vim enters
         opts = {
             delay = 0,
+            -- `s` est mappé sur <Nop> par mini.surround : le déclencheur doit être explicite
+            triggers = {
+                { '<auto>', mode = 'nxso' },
+                { 's', mode = { 'n', 'x' } },
+            },
             icons = {
                 mappings = vim.g.have_nerd_font,
                 keys = vim.g.have_nerd_font and {} or {
@@ -43,27 +48,30 @@ return {
 
             spec = {
                 -- Leader groups
-                { '<leader>c', group = '[C]ode', mode = { 'n' } },
-                { '<leader>d', group = '[D]ebug / [D]ocument' },
-                { '<leader>D', group = '[D]evcontainer' },
-                { '<leader>g', group = '[G]it' },
-                { '<leader>s', group = '[S]earch' },
-                { '<leader>w', group = '[W]orkspace' },
-                { '<leader>t', group = '[T]oggle' },
-                { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
-                { '<leader>r', group = '[R]ename & [R]eplace' },
                 { '<leader>b', group = '[B]uffer' },
+                { '<leader>c', group = '[C]ode & [C]omments', mode = { 'n', 'x' } },
+                { '<leader>d', group = '[D]ebug / [D]ocument', mode = { 'n', 'x' } },
+                { '<leader>D', group = '[D]evcontainer' },
+                { '<leader>g', group = '[G]it', mode = { 'n', 'x' } },
+                { '<leader>gc', group = 'Git [C]onflit' },
+                { '<leader>gd', group = '[D]iffview', mode = { 'n', 'x' } },
+                { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'x' } },
+                { '<leader>k', group = 'Rust' },
+                { '<leader>l', group = '[L]aTeX (VimTeX)', mode = { 'n', 'x' } },
                 { '<leader>m', group = '[M]essages' },
                 { '<leader>n', group = '[N]eogen' },
-                { '<leader>k', group = 'Rust' },
+                { '<leader>r', group = '[R]ename & [R]eplace', mode = { 'n', 'x' } },
                 { '<leader>R', group = '[R]emote (sshfs + LSP)' },
-                -- Surround groups (mini.surround, préfixe 's')
-                { 'sa', group = '[S]urround [A]dd', mode = { 'n', 'v' } },
-                { 'sd', group = '[S]urround [D]elete', mode = { 'n' } },
-                { 'sr', group = '[S]urround [R]eplace', mode = { 'n' } },
-                { 'sf', group = '[S]urround [F]ind →', mode = { 'n' } },
-                { 'sF', group = '[S]urround [F]ind ←', mode = { 'n' } },
-                { 'sh', group = '[S]urround [H]ighlight', mode = { 'n' } },
+                { '<leader>s', group = '[S]earch' },
+                { '<leader>t', group = '[T]oggle' },
+                { '<leader>w', group = '[W]orkspace' },
+                -- Surround (mini.surround, préfixe 's')
+                { 'sa', desc = '[S]urround [A]dd', mode = { 'n', 'x' } },
+                { 'sd', desc = '[S]urround [D]elete' },
+                { 'sr', desc = '[S]urround [R]eplace' },
+                { 'sf', desc = '[S]urround [F]ind →' },
+                { 'sF', desc = '[S]urround [F]ind ←' },
+                { 'sh', desc = '[S]urround [H]ighlight' },
             },
         },
     },

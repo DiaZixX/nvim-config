@@ -19,6 +19,7 @@ require 'core.keymaps'
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 require 'core.autocmds'
+require 'core.substitute'
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
@@ -33,24 +34,13 @@ end ---@diagnostic disable-next-line: undefined-field
 vim.opt.rtp:prepend(lazypath)
 
 -- [[ Configure and install plugins ]]
---
---  To check the current status of your plugins, run
---    :Lazy
---
---  You can press `?` in this menu for help. Use `:q` to close the window
---
---  To update plugins you can run
---    :Lazy update
---
--- NOTE: Here is where you install your plugins.
-local plugins_specs = require 'plugins'
-local lazy_icons = require 'configs.lazy_ui'
-require('lazy').setup(plugins_specs, { ui = { icons = lazy_icons }, rocks = { enabled = false }, checker = { enabled = true, notify = false } })
-
--- require 'kickstart.plugins.debug',
--- require 'kickstart.plugins.indent_line',
--- require 'kickstart.plugins.lint',
--- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
+--  :Lazy         état des plugins (`?` pour l'aide, `q` pour fermer)
+--  :Lazy update  mise à jour (pense à commiter lazy-lock.json ensuite)
+require('lazy').setup(require 'plugins', {
+    ui = { icons = require 'configs.lazy_ui' },
+    rocks = { enabled = false },
+    checker = { enabled = true, notify = false },
+})
 
 -- The line beneath this is called `modeline`. See `:help modeline`
--- vim: ts=2 sts=2 sw=2 et
+-- vim: ts=4 sts=4 sw=4 et

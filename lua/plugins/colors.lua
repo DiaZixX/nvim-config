@@ -5,7 +5,7 @@
 return {
     {
         'folke/tokyonight.nvim',
-        priority = 1000, -- Load before all other plugins
+        lazy = true, -- chargé seulement si on le choisit avec :colorscheme
         config = function()
             ---@diagnostic disable-next-line: missing-fields
             require('tokyonight').setup {

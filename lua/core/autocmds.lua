@@ -19,6 +19,7 @@ api.nvim_create_autocmd('TextYankPost', {
 -- ===== Open on Neo-tree =====
 -- Avoid having buffer on folder
 api.nvim_create_autocmd('VimEnter', {
+    group = api.nvim_create_augroup('user-open-directory', { clear = true }),
     callback = function(data)
         if vim.fn.isdirectory(data.file) ~= 1 then
             return
@@ -41,11 +42,14 @@ api.nvim_create_autocmd('VimEnter', {
     end,
 })
 
--- ===== Force filetype for .h files =====
+-- ===== Les .h sont du C (et non du C++) =====
 vim.g.c_syntax_for_h = true
 
 -- Silence treesitter "Index out of bounds" during formatting
+local format_group = api.nvim_create_augroup('user-treesitter-format', { clear = true })
+
 api.nvim_create_autocmd('BufWritePre', {
+    group = format_group,
     pattern = { '*.c', '*.h', '*.cpp' },
     callback = function()
         vim.treesitter.stop()
@@ -53,6 +57,7 @@ api.nvim_create_autocmd('BufWritePre', {
 })
 
 api.nvim_create_autocmd('BufWritePost', {
+    group = format_group,
     pattern = { '*.c', '*.h', '*.cpp' },
     callback = function()
         pcall(vim.treesitter.start)

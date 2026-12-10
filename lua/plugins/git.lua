@@ -48,7 +48,7 @@ return {
         'kdheepak/lazygit.nvim',
         cmd = 'LazyGit',
         keys = {
-            { '<leader>lg', '<cmd>LazyGit<cr>', desc = 'Open [L]azy[G]it' },
+            { '<leader>gg', '<cmd>LazyGit<cr>', desc = 'Open Lazy[G]it' },
         },
     },
     {
@@ -67,7 +67,7 @@ return {
             { '<leader>gdc', '<cmd>DiffviewClose<cr>', desc = 'Fermer Diffview' },
             { '<leader>gdh', '<cmd>DiffviewFileHistory<cr>', desc = 'Historique (repo)' },
             { '<leader>gdf', '<cmd>DiffviewFileHistory %<cr>', desc = 'Historique (fichier courant)' },
-            { '<leader>gdf', ":DiffviewFileHistory<cr>", mode = 'v', desc = 'Historique (sélection)' },
+            { '<leader>gdf', ':DiffviewFileHistory<cr>', mode = 'x', desc = 'Historique (sélection)' },
             { '<leader>gdr', '<cmd>DiffviewRefresh<cr>', desc = 'Rafraîchir Diffview' },
             { '<leader>gdm', '<cmd>DiffviewOpen main...HEAD<cr>', desc = 'Diff vs main' },
             { '<leader>gdM', '<cmd>DiffviewOpen HEAD~1<cr>', desc = 'Diff vs dernier commit' },
@@ -130,24 +130,40 @@ return {
                         { 'n', 'gf', actions.goto_file_edit, { desc = 'Ouvrir le fichier (édition)' } },
                         { 'n', '<C-w><C-f>', actions.goto_file_split, { desc = 'Ouvrir le fichier (split)' } },
                         { 'n', '<C-w>gf', actions.goto_file_tab, { desc = 'Ouvrir le fichier (nouvel onglet)' } },
-                        { 'n', '<leader>e', actions.focus_files, { desc = 'Focus panneau fichiers' } },
-                        { 'n', '<leader>b', actions.toggle_files, { desc = 'Afficher/cacher panneau fichiers' } },
+                        -- Désactive les défauts <leader>e/b/c* : ils masqueraient les
+                        -- diagnostics, les buffers et les commentaires
+                        { 'n', '<leader>e', false },
+                        { 'n', '<leader>b', false },
+                        { 'n', '<leader>co', false },
+                        { 'n', '<leader>ct', false },
+                        { 'n', '<leader>cb', false },
+                        { 'n', '<leader>ca', false },
+                        { 'n', '<leader>cO', false },
+                        { 'n', '<leader>cT', false },
+                        { 'n', '<leader>cB', false },
+                        { 'n', '<leader>cA', false },
+                        { 'n', '<leader>gde', actions.focus_files, { desc = 'Focus panneau fichiers' } },
+                        { 'n', '<leader>gdb', actions.toggle_files, { desc = 'Afficher/cacher panneau fichiers' } },
                         { 'n', 'g<C-x>', actions.cycle_layout, { desc = 'Changer la mise en page' } },
                         { 'n', '[x', actions.prev_conflict, { desc = 'Conflit précédent' } },
                         { 'n', ']x', actions.next_conflict, { desc = 'Conflit suivant' } },
-                        { 'n', '<leader>co', actions.conflict_choose 'ours', { desc = 'Résoudre: ours' } },
-                        { 'n', '<leader>ct', actions.conflict_choose 'theirs', { desc = 'Résoudre: theirs' } },
-                        { 'n', '<leader>cb', actions.conflict_choose 'base', { desc = 'Résoudre: base' } },
-                        { 'n', '<leader>ca', actions.conflict_choose 'all', { desc = 'Résoudre: tout' } },
+                        { 'n', '<leader>gco', actions.conflict_choose 'ours', { desc = 'Résoudre: ours' } },
+                        { 'n', '<leader>gct', actions.conflict_choose 'theirs', { desc = 'Résoudre: theirs' } },
+                        { 'n', '<leader>gcb', actions.conflict_choose 'base', { desc = 'Résoudre: base' } },
+                        { 'n', '<leader>gca', actions.conflict_choose 'all', { desc = 'Résoudre: tout' } },
+                        { 'n', '<leader>gcO', actions.conflict_choose_all 'ours', { desc = 'Tout le fichier: ours' } },
+                        { 'n', '<leader>gcT', actions.conflict_choose_all 'theirs', { desc = 'Tout le fichier: theirs' } },
+                        { 'n', '<leader>gcB', actions.conflict_choose_all 'base', { desc = 'Tout le fichier: base' } },
+                        { 'n', '<leader>gcA', actions.conflict_choose_all 'all', { desc = 'Tout le fichier: tout' } },
                         { 'n', 'dx', actions.conflict_choose 'none', { desc = 'Supprimer la région conflictuelle' } },
                         { 'n', 'g?', actions.help 'view', { desc = 'Aide' } },
                         {
                             'n',
-                            '<leader>dt',
+                            '<leader>td',
                             function()
                                 vim.wo.diff = not vim.wo.diff
                             end,
-                            { desc = 'Toggle diff highlighting (fenêtre courante)' },
+                            { desc = '[T]oggle [D]iff highlighting' },
                         },
                     },
 
@@ -173,8 +189,18 @@ return {
                         { 'n', 'gf', actions.goto_file_edit, { desc = 'Ouvrir le fichier' } },
                         { 'n', 'i', actions.listing_style, { desc = 'Style liste/arbre' } },
                         { 'n', 'f', actions.toggle_flatten_dirs, { desc = 'Aplatir les dossiers' } },
-                        { 'n', '<leader>e', actions.focus_files, { desc = 'Focus panneau fichiers' } },
-                        { 'n', '<leader>b', actions.toggle_files, { desc = 'Toggle panneau fichiers' } },
+                        { 'n', '<leader>e', false },
+                        { 'n', '<leader>b', false },
+                        { 'n', '<leader>cO', false },
+                        { 'n', '<leader>cT', false },
+                        { 'n', '<leader>cB', false },
+                        { 'n', '<leader>cA', false },
+                        { 'n', '<leader>gcO', actions.conflict_choose_all 'ours', { desc = 'Tout le fichier: ours' } },
+                        { 'n', '<leader>gcT', actions.conflict_choose_all 'theirs', { desc = 'Tout le fichier: theirs' } },
+                        { 'n', '<leader>gcB', actions.conflict_choose_all 'base', { desc = 'Tout le fichier: base' } },
+                        { 'n', '<leader>gcA', actions.conflict_choose_all 'all', { desc = 'Tout le fichier: tout' } },
+                        { 'n', '<leader>gde', actions.focus_files, { desc = 'Focus panneau fichiers' } },
+                        { 'n', '<leader>gdb', actions.toggle_files, { desc = 'Afficher/cacher panneau fichiers' } },
                         { 'n', 'g?', actions.help 'file_panel', { desc = 'Aide' } },
                     },
 
@@ -191,6 +217,10 @@ return {
                         { 'n', 'o', actions.select_entry, { desc = 'Ouvrir le diff' } },
                         { 'n', '<tab>', actions.select_next_entry, { desc = 'Suivant' } },
                         { 'n', '<s-tab>', actions.select_prev_entry, { desc = 'Précédent' } },
+                        { 'n', '<leader>e', false },
+                        { 'n', '<leader>b', false },
+                        { 'n', '<leader>gde', actions.focus_files, { desc = 'Focus panneau fichiers' } },
+                        { 'n', '<leader>gdb', actions.toggle_files, { desc = 'Afficher/cacher panneau fichiers' } },
                         { 'n', 'g?', actions.help 'file_history_panel', { desc = 'Aide' } },
                     },
 
@@ -205,22 +235,6 @@ return {
                     },
                 },
             }
-
-            -- Intégration which-key (v3)
-            local ok, wk = pcall(require, 'which-key')
-            if ok then
-                wk.add {
-                    { '<leader>gd', group = 'Diffview' },
-                    { '<leader>gdo', desc = 'Ouvrir Diffview' },
-                    { '<leader>gdc', desc = 'Fermer Diffview' },
-                    { '<leader>gdh', desc = 'Historique (repo)' },
-                    { '<leader>gdf', desc = 'Historique (fichier courant)' },
-                    { '<leader>gdr', desc = 'Rafraîchir' },
-                    { '<leader>gdm', desc = 'Diff vs main' },
-                    { '<leader>gdM', desc = 'Diff vs dernier commit' },
-                    { '<leader>dt', desc = 'Toggle diff highlighting' },
-                }
-            end
         end,
     },
 }

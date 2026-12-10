@@ -3,21 +3,19 @@
 
 return {
     {
-        'tpope/vim-sleuth', -- Detect tabstop and shiftwidth automatically
-        enabled = false, -- Disable by default
-    },
-
-    {
         'folke/todo-comments.nvim', -- Highlight TODO, NOTE, etc. in comments
         event = 'VimEnter',
         dependencies = { 'nvim-lua/plenary.nvim' },
+        keys = {
+            { '<leader>st', '<cmd>TodoTelescope<cr>', desc = '[S]earch [T]odo comments' },
+        },
         opts = {
             signs = false, -- Disable gutter signs
         },
     },
 
     {
-        'echasnovski/mini.nvim', -- Collection of small independent modules
+        'nvim-mini/mini.nvim', -- Collection of small independent modules
         config = function()
             -- ===== mini.ai =====
             -- Extend and create a/i textobjects

@@ -43,8 +43,8 @@ return {
         dependencies = {
             -- Mason: install LSPs and related tools
             -- NOTE: `opts = {}` is the same as calling `require('mason').setup({})`
-            { 'williamboman/mason.nvim', opts = {} },
-            'williamboman/mason-lspconfig.nvim',
+            { 'mason-org/mason.nvim', opts = {} },
+            'mason-org/mason-lspconfig.nvim',
             'WhoIsSethDaniel/mason-tool-installer.nvim',
 
             -- LSP status updates
@@ -139,18 +139,6 @@ return {
                 automatic_enable = { exclude = { 'jdtls', 'rust_analyzer' } },
             }
 
-            -- ========================================
-            -- Helper to check if client supports a method
-            -- ========================================
-            -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
-            ---@param client vim.lsp.Client
-            ---@param method vim.lsp.protocol.Method
-            ---@param bufnr? integer some lsp support methods only in specific files
-            ---@return boolean
-            local function client_supports_method(client, method, bufnr)
-                return client:supports_method(method, bufnr)
-            end
-
             -- ===============================
             -- LSP attach keymaps & autocommands
             -- ===============================
@@ -199,8 +187,10 @@ return {
                     -- ========================
                     -- Document highlight autocommands
                     -- ========================
-                    if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
+                    if client and client:supports_method('textDocument/documentHighlight', event.buf) then
                         local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
+                        -- un seul jeu d'autocommandes, même avec plusieurs serveurs
+                        vim.api.nvim_clear_autocmds { group = highlight_augroup, buffer = event.buf }
                         vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
                             buffer = event.buf,
                             group = highlight_augroup,
@@ -223,11 +213,12 @@ return {
                     -- ========================
                     -- Inlay hints toggle
                     -- ========================
-                    if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
+                    if client and client:supports_method('textDocument/inlayHint', event.buf) then
                         vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
 
                         map('<leader>th', function()
-                            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
+                            local enabled = vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }
+                            vim.lsp.inlay_hint.enable(not enabled, { bufnr = event.buf })
                         end, '[T]oggle Inlay [H]ints')
                     end
                 end,
@@ -257,15 +248,6 @@ return {
                 virtual_text = {
                     source = 'if_many',
                     spacing = 2,
-                    format = function(diagnostic)
-                        local diagnostic_message = {
-                            [vim.diagnostic.severity.ERROR] = diagnostic.message,
-                            [vim.diagnostic.severity.WARN] = diagnostic.message,
-                            [vim.diagnostic.severity.INFO] = diagnostic.message,
-                            [vim.diagnostic.severity.HINT] = diagnostic.message,
-                        }
-                        return diagnostic_message[diagnostic.severity]
-                    end,
                 },
             }
         end,

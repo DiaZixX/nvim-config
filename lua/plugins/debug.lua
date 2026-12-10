@@ -7,7 +7,7 @@ return {
         dependencies = {
             'rcarriga/nvim-dap-ui',
             'nvim-neotest/nvim-nio', -- requis par nvim-dap-ui
-            'williamboman/mason.nvim',
+            'mason-org/mason.nvim',
             'jay-babu/mason-nvim-dap.nvim',
         },
         keys = {
@@ -74,6 +74,21 @@ return {
                 end,
                 desc = 'Debug: Run Last',
             },
+            {
+                '<leader>dt',
+                function()
+                    require('dap').terminate()
+                end,
+                desc = 'Debug: Terminate',
+            },
+            {
+                '<leader>de',
+                function()
+                    require('dapui').eval()
+                end,
+                mode = { 'n', 'x' },
+                desc = 'Debug: Eval expression',
+            },
         },
         config = function()
             local dap = require 'dap'
@@ -127,7 +142,10 @@ return {
                     name = 'Launch file',
                     program = '${file}',
                     pythonPath = function()
-                        return vim.fn.input('Python path: ', '/usr/bin/python3', 'file')
+                        -- venv activé, sinon .venv du projet, sinon python3 du système
+                        local venv = vim.env.VIRTUAL_ENV or vim.fs.joinpath(vim.fn.getcwd(), '.venv')
+                        local python = vim.fs.joinpath(venv, 'bin', 'python')
+                        return vim.fn.executable(python) == 1 and python or vim.fn.exepath 'python3'
                     end,
                 },
             }

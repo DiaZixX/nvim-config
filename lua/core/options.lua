@@ -11,8 +11,8 @@ opt.termguicolors = true -- Enable 24-bit RGB colors
 opt.signcolumn = 'yes' -- Always show the sign column
 opt.wrap = false -- Disable line wrap
 opt.scrolloff = 10 -- Minimum number of screen lines visible above/below the cursor
-vim.opt.showmode = false -- Don't show mode, already on status line
-opt.list = true -- Show invisibler characters
+opt.showmode = false -- Don't show mode, already on status line
+opt.list = true -- Show invisible characters
 opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' } -- Defines how invisible characters are showed
 
 -- ===== Indentation =====
@@ -34,7 +34,7 @@ opt.undofile = true -- Undo conservé après fermeture
 opt.swapfile = true -- Enable swap files
 opt.backup = false -- Disable backup files
 opt.writebackup = false -- No temp backup during writing
-opt.confirm = true -- If perfoming an operation that would fail due to unsaved changes in the buffer instead raise dialog
+opt.confirm = true -- If performing an operation that would fail due to unsaved changes in the buffer instead raise dialog
 
 -- ===== Splits =====
 opt.splitright = true -- Vertical split goes to the right

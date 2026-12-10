@@ -1,540 +1,329 @@
 # nvim-config
-Neovim configuration built from scratch with light inspiration from kickstart.nvim. Handpicked plugins, custom keymaps, and workflow optimizations tailored to my needs.
 
-# Complete Neovim Keymaps Reference
+Neovim configuration built from scratch with light inspiration from kickstart.nvim: handpicked plugins, custom keymaps, and workflow optimizations tailored to my needs.
 
-> Configuration: Custom Neovim setup based on kickstart.nvim
-> Leader Key: `<Space>`
-> Last Updated: May 2026
+> **Leader and local leader:** `<Space>` · **Requires:** Neovim 0.12+ (tested on 0.13.0) · **Last updated:** December 2026
+
+## Contents
+
+- [Installation](#installation)
+- [Layout](#layout)
+- [Languages](#languages)
+- [Keymaps](#keymaps)
+- [Plugins](#plugins)
+- [Keymap conventions and known overlaps](#keymap-conventions-and-known-overlaps)
+
+## Installation
+
+### Requirements
+
+| Needed | For |
+|--------|-----|
+| Neovim 0.12+ | the whole config |
+| `git`, `curl`, `tar`, `unzip`, `make`, a C compiler | plugins, parsers, Mason tools |
+| [`tree-sitter` CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) | installing parsers (nvim-treesitter `main`) |
+| `ripgrep` | Telescope live grep |
+| A Nerd Font | icons |
+
+| Optional | For |
+|----------|-----|
+| `lazygit` | `<leader>gg` |
+| `rustup component add rust-analyzer rust-src clippy rustfmt` | Rust |
+| `python3` | Python, debugging, remote LSP |
+| A JDK | Java (`jdtls`) |
+| `latexmk`, `zathura` | LaTeX |
+| `docker` | dev containers |
+| `ssh`, `sshfs` | remote development |
+
+### Setup
+
+```bash
+# back up any existing config first
+git clone https://github.com/DiaZixX/nvim-config ~/.config/nvim
+nvim
+```
+
+lazy.nvim bootstraps itself and Mason installs the language tools on first use. Then run `:checkhealth nvim-config` to see what is missing.
+
+## Layout
+
+```
+init.lua                  entry point and lazy.nvim bootstrap
+lua/core/                 options, keymaps, autocommands, word substitution
+lua/plugins/              one file per topic (init.lua gathers them)
+lua/configs/, lua/util/   lazy.nvim icons, statusline components
+lua/nvim-config/health.lua   :checkhealth nvim-config
+scripts/                  remote LSP path-translating proxy
+docs/remote-vm.md         remote VM guide (French)
+```
+
+## Languages
+
+| Language | LSP | Format on save | Extras |
+|----------|-----|----------------|--------|
+| C / C++ | `clangd` | `clang-format` | `codelldb` debugging |
+| Rust | `rust-analyzer` (rustaceanvim) | `rustfmt` | crates.nvim in `Cargo.toml` |
+| Python | `pylsp` (pycodestyle only, 120 columns) | `isort`, `black` | `debugpy`, picks `$VIRTUAL_ENV` or `.venv` |
+| Java | `jdtls` (nvim-jdtls) | LSP | |
+| Lua | `lua_ls` + lazydev | `stylua` | |
+| LaTeX | `texlab` (builds on save) | `latexindent` | VimTeX |
+| COBOL | `cobol_ls` | LSP | |
 
 ---
 
-## Table of Contents
+## Keymaps
 
-1. [Core Keymaps](#core-keymaps)
-2. [LSP - Language Server Protocol](#lsp---language-server-protocol)
-3. [Telescope - Fuzzy Finder](#telescope---fuzzy-finder)
-4. [Buffer Management](#buffer-management)
-5. [Debug (DAP)](#debug-dap)
-6. [Comments](#comments)
-7. [Documentation (Neogen)](#documentation-neogen)
-8. [Text Substitution](#text-substitution)
-9. [File Explorer (Neo-tree)](#file-explorer-neo-tree)
-10. [Code Formatting](#code-formatting)
-11. [Treesitter Context](#treesitter-context)
-12. [Surround (mini.surround)](#surround-minisurround)
-13. [Text Objects (mini.ai)](#text-objects-miniai)
-14. [Quick Reference by Prefix](#quick-reference-by-prefix)
-
----
-
-## Core Keymaps
-
-*Location: `lua/core/keymaps.lua`*
+Press `<Space>` (or `s`) and wait: which-key lists what comes next. `<leader>sk` searches every keymap.
 
 ### General
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<Esc>` | Normal | Clear search highlights |
 
-### Diagnostics
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `[d` | Normal | Go to previous diagnostic (with float) |
-| `]d` | Normal | Go to next diagnostic (with float) |
-| `<leader>e` | Normal | Show diagnostic [E]rror message |
-| `<leader>q` | Normal | Open diagnostic [Q]uickfix list |
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<Esc>` | n | Clear search highlight |
+| `<Esc><Esc>` | t | Leave terminal mode |
+| `<C-h/j/k/l>` | n | Move between windows |
+| `<S-h>` / `<S-l>` | n | Previous / next buffer |
+| `<leader>f` | n, x | Format |
+| `<leader>tf` | n | Toggle format on save |
+| `[d` / `]d` | n | Previous / next diagnostic (with float) |
+| `<leader>e` | n | Show diagnostic |
+| `<leader>q` | n | Diagnostics to location list |
+| arrow keys | n | Disabled, to practise `hjkl` |
 
-### Terminal
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<Esc><Esc>` | Terminal | Exit terminal mode |
+### LSP
 
-### Window Navigation
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<C-h>` | Normal | Move focus to the left window |
-| `<C-l>` | Normal | Move focus to the right window |
-| `<C-j>` | Normal | Move focus to the lower window |
-| `<C-k>` | Normal | Move focus to the upper window |
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `gd` / `gD` | n | Definition / declaration |
+| `grr` / `gri` / `grt` | n | References / implementations / type definition |
+| `<leader>rn` or `grn` | n | Rename |
+| `<leader>ca` | n, x | Code action (`gra` is the native one) |
+| `K` | n | Hover |
+| `<leader>ds` / `<leader>ws` | n | Document / workspace symbols |
+| `<leader>th` | n | Toggle inlay hints (current buffer) |
 
-### File Explorer
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `\` | Normal | Toggle Neo-tree panel (open and focus, or close) |
+### Completion (insert mode)
 
-### Optional (hjkl Training)
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<left>` | Normal | Echo "Use h to move!" |
-| `<right>` | Normal | Echo "Use l to move!" |
-| `<up>` | Normal | Echo "Use k to move!" |
-| `<down>` | Normal | Echo "Use j to move!" |
+| Keymap | Action |
+|--------|--------|
+| `<C-n>` / `<C-p>` | Next / previous item |
+| `<C-y>` | Accept |
+| `<C-Space>` | Trigger completion |
+| `<C-b>` / `<C-f>` | Scroll documentation |
+| `<C-l>` / `<C-h>` | Next / previous snippet field |
 
----
+### Search (Telescope) `<leader>s`
 
-## LSP - Language Server Protocol
+| Keymap | Action | Keymap | Action |
+|--------|--------|--------|--------|
+| `<leader>sf` | Files | `<leader>sF` | Files, incl. hidden and ignored |
+| `<leader>sg` | Grep | `<leader>sG` | Grep, incl. hidden and ignored |
+| `<leader>sw` | Current word | `<leader>s/` | Grep in open files |
+| `<leader>sh` | Help | `<leader>sk` | Keymaps |
+| `<leader>sd` | Diagnostics | `<leader>st` | TODO comments |
+| `<leader>sr` | Resume last search | `<leader>s.` | Recent files |
+| `<leader>ss` | Pick a picker | `<leader>sn` | Neovim config files |
+| `<leader><leader>` | Open buffers | `<leader>/` | Fuzzy find in buffer |
 
-*Location: `lua/plugins/lsp.lua`*
+### Buffers `<leader>b`
 
-### Code Navigation
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `gd` | Normal | [G]oto [D]efinition (Telescope) |
-| `grr` | Normal | [G]oto [R]eferences (Telescope) |
-| `gri` | Normal | [G]oto [I]mplementation (Telescope) |
-| `gD` | Normal | [G]oto [D]eclaration |
+| Keymap | Action |
+|--------|--------|
+| `<leader>bn` / `<leader>bb` | Next / previous |
+| `<leader>b1` … `<leader>b9` | Go to buffer N |
+| `<leader>bp` | Pick |
+| `<leader>bf` | Pin / unpin |
+| `<leader>b>` / `<leader>b<` | Move right / left |
+| `<leader>bd` | Delete (keeps the window layout) |
+| `<leader>bc` | Pick one to close |
+| `<leader>bo` | Close others |
 
-### Type & Symbol Information
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `grt` | Normal | Type [D]efinition (Telescope) |
-| `<leader>ds` | Normal | [D]ocument [S]ymbols (Telescope) |
-| `<leader>ws` | Normal | [W]orkspace [S]ymbols (Telescope) |
+### File explorer (Neo-tree)
 
-### Code Actions
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>rn` | Normal | [R]e[n]ame symbol |
-| `<leader>ca` | Normal, Visual | [C]ode [A]ction |
+| Keymap | Action |
+|--------|--------|
+| `\` | Toggle the panel |
+| `<leader>o` | Focus the panel |
+| `<leader>gs` | Git status (floating) |
+| inside: `<CR>`, `t` | Open, open in a new tab |
+| inside: `hs`, `vs` | Open in a horizontal / vertical split |
+| inside: `?` | All Neo-tree keys |
 
-### Toggle Features
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>th` | Normal | [T]oggle Inlay [H]ints |
+`nvim <directory>` opens Neo-tree directly.
 
----
+### Git
 
-## Telescope - Fuzzy Finder
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<leader>gg` | n | LazyGit |
+| `]h` / `[h` | n | Next / previous hunk |
+| `<leader>hs` / `<leader>hr` | n, x | Stage (toggle) / reset hunk |
+| `<leader>hp` | n | Preview hunk |
+| `<leader>tb` | n | Toggle line blame |
+| `<leader>gdo` / `<leader>gdc` | n | Open / close Diffview |
+| `<leader>gdh` | n | Repository history |
+| `<leader>gdf` | n, x | File / selection history |
+| `<leader>gdm` / `<leader>gdM` | n | Diff against `main` / previous commit |
+| `<leader>gdr` | n | Refresh Diffview |
 
-*Location: `lua/plugins/telescope.lua`*
+Only while Diffview is open:
 
-### General Search
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>sh` | Normal | [S]earch [H]elp |
-| `<leader>sk` | Normal | [S]earch [K]eymaps |
-| `<leader>sf` | Normal | [S]earch [F]iles |
-| `<leader>ss` | Normal | [S]earch [S]elect Telescope |
-| `<leader>sw` | Normal | [S]earch current [W]ord |
-| `<leader>sg` | Normal | [S]earch by [G]rep |
-| `<leader>sd` | Normal | [S]earch [D]iagnostics |
-| `<leader>sr` | Normal | [S]earch [R]esume |
-| `<leader>s.` | Normal | [S]earch Recent Files |
-| `<leader>sn` | Normal | [S]earch [N]eovim config files |
+| Keymap | Action |
+|--------|--------|
+| `<Tab>` / `<S-Tab>` | Next / previous file |
+| `<leader>gde` / `<leader>gdb` | Focus / toggle the file panel |
+| `[x` / `]x` | Previous / next conflict |
+| `<leader>gco`, `gct`, `gcb`, `gca` | Take ours / theirs / base / all |
+| `<leader>gcO`, `gcT`, `gcB`, `gcA` | Same, for the whole file |
+| `dx` | Delete the conflict region |
+| `<leader>td` | Toggle diff highlighting |
+| `g?` | Help |
 
-### Special Search
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader><leader>` | Normal | Find existing buffers |
-| `<leader>/` | Normal | Fuzzy search in current buffer |
-| `<leader>s/` | Normal | [S]earch in open files |
+### Debug (DAP)
 
----
+| Keymap | Action |
+|--------|--------|
+| `<F5>` | Start / continue |
+| `<F1>` / `<F2>` / `<F3>` | Step into / over / out |
+| `<F7>` | Toggle the UI |
+| `<leader>db` / `<leader>dB` | Breakpoint / conditional breakpoint |
+| `<leader>de` | Evaluate expression (n, x) |
+| `<leader>dr` | Open the REPL |
+| `<leader>dl` | Run last |
+| `<leader>dt` | Terminate |
 
-## Buffer Management
+### Comments, documentation, replace
 
-*Location: `lua/plugins/ui.lua` & `lua/core/keymaps.lua`*
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<leader>cc` or `gcc` | n | Toggle line comment (`<leader>cc` also in x) |
+| `<leader>cb` | n, x | Toggle block comment |
+| `gc{motion}` / `gb{motion}` | n, x | Line / block comment operator |
+| `<leader>cO`, `<leader>co`, `<leader>cA` | n | Add a comment above / below / at end of line |
+| `<leader>nf`, `nc`, `nt`, `nF` | n | Document function / class / type / file |
+| `<leader>ng` | n | Document, based on context |
+| `<leader>rw` | n | Replace the word under the cursor on the line |
+| `<leader>ra` | n | Replace any text on the line (prompts for both) |
+| `<leader>rw` / `<leader>ra` | x | Same, on the selected lines |
 
-### BufferLine Operations
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>bp` | Normal | [B]uffer [P]ick |
-| `<leader>bc` | Normal | [B]uffer [C]lose (pick) |
-| `<leader>bn` | Normal | [B]uffer [N]ext |
-| `<leader>bb` | Normal | [B]uffer [B]ack |
-| `<leader>b>` | Normal | [B]uffer Move [>] Right |
-| `<leader>b<` | Normal | [B]uffer Move [<] Left |
-| `<leader>bf` | Normal | [B]uffer Toggle [F]ix (Pin) |
-| `<leader>bd` | Normal | [B]uffer [D]elete current (keeps splits) |
-| `<leader>bo` | Normal | [B]uffer close [O]thers |
-| `<S-h>` / `<S-l>` | Normal | Previous / next buffer |
+### Rust (in Rust buffers) `<leader>k`
 
----
+| Keymap | Action | Keymap | Action |
+|--------|--------|--------|--------|
+| `<leader>kr` | Runnables | `<leader>kl` | Run last |
+| `<leader>kt` | Testables | `<leader>kd` | Debuggables |
+| `<leader>ke` | Explain error | `<leader>kD` | Full diagnostic |
+| `<leader>km` | Expand macro | `<leader>kp` | Parent module |
+| `<leader>kc` | Open `Cargo.toml` | `<leader>ko` | Open docs.rs |
+| `<leader>kR` | Reload workspace | | |
 
-## Debug (DAP)
+`K`, `J` and `<leader>ca` use the rust-analyzer versions. `noDefaultFeatures = true` is set in `lua/plugins/rust.lua`: remove it if code behind default features looks inactive.
 
-*Location: `lua/plugins/debug.lua`*
+### LaTeX (in `.tex` buffers) `<leader>l`
 
-### Debug Controls (Function Keys)
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<F5>` | Normal | Debug: Start/Continue |
-| `<F1>` | Normal | Debug: Step Into |
-| `<F2>` | Normal | Debug: Step Over |
-| `<F3>` | Normal | Debug: Step Out |
-| `<F7>` | Normal | Debug: Toggle UI |
+| Keymap | Action |
+|--------|--------|
+| `<leader>ll` | Start / stop compilation |
+| `<leader>lv` | View the PDF (forward search) |
+| `<leader>le` | Errors |
+| `<leader>lt` | Table of contents |
+| `<leader>lc` | Clean auxiliary files |
+| `]]` (insert) | Close the current environment |
 
-### Breakpoints & Debug Actions
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>db` | Normal | [D]ebug toggle [B]reakpoint |
-| `<leader>dB` | Normal | [D]ebug conditional [B]reakpoint |
-| `<leader>dr` | Normal | [D]ebug open [R]EPL |
-| `<leader>dl` | Normal | [D]ebug run [L]ast |
+See `:help vimtex-default-mappings` for the rest.
 
----
+### Dev containers `<leader>D`
 
-## Comments
+| Keymap | Action |
+|--------|--------|
+| `<leader>Ds` / `<leader>Da` | Start / attach |
+| `<leader>Dx` / `<leader>DX` | Stop / stop all |
+| `<leader>Dl` | Logs |
+| `<leader>De` | Edit the nearest config |
 
-*Location: `lua/plugins/comment.lua`*
+### Remote development `<leader>R`
 
-### Toggle Comments
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>cc` | Normal, Visual | Toggle line [C]omment (`//` in C) |
-| `<leader>cb` | Normal, Visual | Toggle [B]lock comment (`/* */` in C) |
-| `gc{motion}` | Normal | Line comment operator (e.g. `gc3j`) |
-| `gb{motion}` | Normal | Block comment operator |
+| Keymap | Action |
+|--------|--------|
+| `<leader>Rc` / `<leader>Rd` | Connect / disconnect |
+| `<leader>Re` | Edit the SSH config |
+| `<leader>Rf` / `<leader>Rg` | Find files / live grep on the VM |
+| `<leader>Ri` / `<leader>Rl` | Connection info / proxy log |
 
-### Insert Comments
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>cO` | Normal | Add comment above |
-| `<leader>co` | Normal | Add comment below |
-| `<leader>cA` | Normal | Add comment end of line |
+Setup guide: [docs/remote-vm.md](docs/remote-vm.md).
 
----
+### Command line and messages
 
-## Documentation (Neogen)
+| Keymap | Action |
+|--------|--------|
+| `<Tab>` / `<S-Tab>` | Next / previous suggestion |
+| `<C-y>` / `<C-e>` | Accept without running / close the menu |
+| `<S-Enter>` | Send the output to a window |
+| `<leader>mh` / `<leader>ml` / `<leader>md` | Message history / last message / dismiss |
 
-*Location: `lua/plugins/neogen.lua`*
+`[C` jumps to the sticky context header.
 
-### Generate Documentation
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>nf` | Normal | [N]eogen [F]unction documentation |
-| `<leader>nc` | Normal | [N]eogen [C]lass documentation |
-| `<leader>nt` | Normal | [N]eogen [T]ype documentation |
-| `<leader>nF` | Normal | [N]eogen [F]ile documentation |
-| `<leader>ng` | Normal | [N]eogen [G]enerate (auto context) |
+### Surround (mini.surround)
 
----
+| Keymap | Action |
+|--------|--------|
+| `sa{motion}{char}` | Add (also in visual mode) |
+| `sd{char}` | Delete |
+| `sr{old}{new}` | Replace |
+| `sf` / `sF` | Find right / left |
+| `sh` | Highlight |
+| suffix `n` / `l` | Act on the next / last one (`sdn`, `srl`) |
 
-## Text Substitution
+`)` `]` `}` surround without spaces, `(` `[` `{` with spaces. `q` means any quote, `t` an HTML tag, `f` a function call.
 
-*Location: `lua/plugins/substitute.lua`*
+```
+saiw)   surround word with ()
+sr"'    replace " with '
+sd"     delete surrounding ""
+```
 
-### Word Replacement
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>rw` | Normal | [R]eplace [W]ord (current line) |
-| `<leader>rw` | Visual | [R]eplace [W]ord (selection) |
-| `<leader>ra` | Normal | [R]eplace [A]ll occurrences (current line) |
-| `<leader>ra` | Visual | [R]eplace [A]ll occurrences (selection) |
+### Text objects (mini.ai)
 
----
+Each has an `a` (around) and `i` (inside) form.
 
-## File Explorer (Neo-tree)
-
-*Location: `lua/plugins/neo-tree.lua` & `lua/core/keymaps.lua`*
-
-### Neo-tree Controls
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `\` | Normal | Toggle Neo-tree (open and focus, or close) |
-| `<leader>o` | Normal | Focus Neo-tree |
-| `<leader>gs` | Normal | [G]it [S]tatus (floating) |
-
-### Inside Neo-tree Window
-| Keymap | Context | Description |
-|--------|---------|-------------|
-| `<CR>` | Neo-tree | Open file in buffer |
-| `t` | Neo-tree | Open file in new tab |
-| `hs` | Neo-tree | Open [H]orizontal [S]plit |
-| `vs` | Neo-tree | Open [V]ertical [S]plit |
-
----
-
-## Code Formatting
-
-*Location: `lua/plugins/conform.lua`*
-
-### Formatting
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `<leader>f` | Normal, Visual | [F]ormat buffer |
-| `<leader>tf` | Normal | [T]oggle [F]ormat on save |
-
----
-
-## Git Hunks (gitsigns)
-
-*Location: `lua/plugins/git.lua`*
-
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `]h` / `[h` | Normal | Next / previous hunk |
-| `<leader>hs` | Normal, Visual | Stage hunk (again to unstage) |
-| `<leader>hr` | Normal, Visual | Reset hunk |
-| `<leader>hp` | Normal | Preview hunk |
-
----
-
-## Treesitter Context
-
-*Location: `lua/plugins/treesitter.lua`*
-
-### Context Navigation
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `[C` | Normal | Jump to context (sticky header) |
-
----
-
-## Surround (mini.surround)
-
-*Location: `lua/plugins/misc.lua`*
-
-> All operators are dot-repeatable and respect `[count]`.
-
-### Operators
-| Keymap | Mode | Description |
-|--------|------|-------------|
-| `sa<motion><char>` | Normal, Visual | [S]urround [A]dd |
-| `sd<char>` | Normal | [S]urround [D]elete |
-| `sr<old><new>` | Normal | [S]urround [R]eplace |
-| `sf` | Normal | [S]urround [F]ind → (right) |
-| `sF` | Normal | [S]urround [F]ind ← (left) |
-| `sh` | Normal | [S]urround [H]ighlight |
-
-### Next/Last Suffixes
-| Keymap | Description |
-|--------|-------------|
-| `sdn` | Delete **next** surrounding |
-| `sdl` | Delete **last** (prev) surrounding |
-| `srn` | Replace **next** surrounding |
-| `srl` | Replace **last** surrounding |
-
-### Recognized Characters
-| Char | Output |
-|------|--------|
-| `)` | `()` without spaces |
-| `(` | `( )` with spaces |
-| `}` | `{}` without spaces |
-| `{` | `{ }` with spaces |
-| `]` | `[]` without spaces |
-| `[` | `[ ]` with spaces |
-| `"` | `""` |
-| `'` | `''` |
-| `` ` `` | ` `` ` |
-| `q` | `""` (alias) |
+| Object | Selects |
+|--------|---------|
+| `f` | function (treesitter) |
+| `c` | class (treesitter) |
+| `o` | block, condition or loop (treesitter) |
+| `u` | function call |
 | `t` | HTML tag |
-| `f` | function call |
+| `d` | number |
+| `g` | entire buffer |
+| ``( [ { < " ' ` `` | built-in brackets and quotes |
 
-### Examples
-```
-saiw)   → surround word with ()
-saiw"   → surround word with ""
-sap{    → surround paragraph with { }
-sd"     → delete surrounding ""
-sr"'    → replace " with '
-sr({    → replace () with {}
-sdn"    → delete next surrounding "
-```
-
----
-
-## Text Objects (mini.ai)
-
-*Location: `lua/plugins/misc.lua`*
-*Requires: `nvim-treesitter/nvim-treesitter-textobjects`*
-
-> Works with all Vim operators: `d`, `c`, `y`, `v`, etc.
-> Every text object has an `a` (around) and `i` (inside) variant.
-
-### Builtins (no config needed)
-| Text Object | Around `a` | Inside `i` |
-|-------------|-----------|-----------|
-| `(` `)` | parentheses + whitespace | content |
-| `[` `]` | brackets + whitespace | content |
-| `{` `}` | braces + whitespace | content |
-| `<` `>` | angle brackets + whitespace | content |
-| `"` `'` `` ` `` | quotes | content |
-| `f` | function call `foo(...)` | arguments |
-
-### Custom (added)
-| Text Object | Around `a` | Inside `i` | Requires |
-|-------------|-----------|-----------|----------|
-| `f` | full function + signature | body only | treesitter |
-| `c` | full class | body only | treesitter |
-| `o` | if/for/while + delimiters | block content | treesitter |
-| `t` | full HTML tag `<div>...</div>` | content between tags | — |
-| `d` | integer number | same | — |
-| `u` | function call `foo(...)` | arguments only | — |
-| `g` | entire buffer | same | — |
-
-### Examples
-```
-daf     → delete an entire function
-vio     → select the body of an if/for/while
-cit     → change the content of an HTML tag
-yag     → yank the entire file
-dad     → delete a number
-ciu     → change the arguments of a function call
-```
-
----
-
-## Quick Reference by Prefix
-
-### `<leader>s*` - Search (Telescope)
-```
-sh  → Help              sw  → Word
-sk  → Keymaps           sg  → Grep
-sf  → Files             sd  → Diagnostics
-ss  → Select Telescope  sr  → Resume
-s.  → Recent Files      sn  → Neovim files
-s/  → Open Files        /   → Current buffer
-```
-
-### `<leader>b*` - Buffer
-```
-bp  → Pick              bn  → Next
-bc  → Close (pick)      bb  → Back
-b>  → Move Right        b<  → Move Left
-bf  → Toggle Pin        bd  → Delete current
-```
-
-### `<leader>d*` - Debug
-```
-db  → Toggle Breakpoint      dB  → Conditional Breakpoint
-dr  → Open REPL              dl  → Run Last
-```
-
-### `<leader>c*` - Code & Comments
-```
-cc  → Comment Line           ca  → Code Action
-cb  → Comment Block
-cO  → Comment Above          co  → Comment Below
-cA  → Comment End of Line
-```
-
-### `<leader>n*` - Neogen (Documentation)
-```
-nf  → Function doc      nc  → Class doc
-nt  → Type doc          nF  → File doc
-ng  → Generate auto
-```
-
-### `<leader>r*` - Rename & Replace
-```
-rn  → Rename symbol
-rw  → Replace Word (current line / selection)
-ra  → Replace All occurrences (current line / selection)
-```
-
-### `<leader>t*` - Toggle
-```
-th  → Toggle Inlay Hints
-tb  → Toggle Git Blame
-tf  → Toggle Format on save
-```
-
-### `<leader>w*` - Workspace
-```
-ws  → Workspace Symbols
-```
-
-### `g*` - Go to (LSP)
-```
-gd  → Definition        grr → References
-gri → Implementation    gD  → Declaration
-grt → Type definition
-```
-
-### `s*` - Surround (mini.surround)
-```
-sa  → Add               sd  → Delete
-sr  → Replace           sf  → Find →
-sF  → Find ←            sh  → Highlight
-sdn → Delete Next       sdl → Delete Last
-srn → Replace Next      srl → Replace Last
-```
-
-### `a*` / `i*` - Text Objects (mini.ai)
-```
-af/if  → function        ac/ic  → class
-ao/io  → block/if/for    at/it  → HTML tag
-ad/id  → number          au/iu  → function call args
-ag/ig  → entire buffer
-```
-
-### Command line (noice + native completion)
-```
-Tab / S-Tab   → Next / previous suggestion
-C-y           → Accept without running      C-e    → Close menu
-Enter         → Run the line as shown       S-Enter → Output in a window
-<leader>mh    → Message history             <leader>ml → Last message
-<leader>md    → Dismiss notifications
-```
-
-### Function Keys - Debug
-```
-F1  → Step Into         F5  → Start/Continue
-F2  → Step Over         F7  → Toggle UI
-F3  → Step Out
-```
-
-### Window Navigation
-```
-<C-h>  → Left           <C-l>  → Right
-<C-j>  → Down           <C-k>  → Up
-```
+`ii` / `ai` and `[i` / `]i` come from mini.indentscope.
 
 ---
 
 ## Plugins
 
-| Plugin | Role |
-|--------|------|
-| `nvim-lspconfig` | LSP client configuration |
-| `mason.nvim` | LSP/tool installer |
-| `nvim-cmp` | Autocompletion |
-| `nvim-treesitter` | Syntax highlighting and indentation |
-| `nvim-treesitter-textobjects` | Treesitter queries for mini.ai (`@function.outer`, etc.) |
-| `telescope.nvim` | Fuzzy finder |
-| `neo-tree.nvim` | File explorer |
-| `bufferline.nvim` | Buffer management UI |
-| `mini.nvim` | mini.ai (text objects) + mini.surround |
-| `nvim-dap` + `nvim-dap-ui` | Debugger |
-| `Comment.nvim` | Comments |
-| `neogen` | Documentation generation |
-| `conform.nvim` | Code formatting |
-| `gitsigns.nvim` | Git signs and inline blame |
-| `lazygit.nvim` | LazyGit integration |
-| `which-key.nvim` | Keymap discovery |
-| `monokai-pro.nvim` | Colorscheme |
-| `fidget.nvim` | LSP progress UI |
-| `lualine.nvim` | Statusline (LazyVim style) |
-| `noice.nvim` + `nvim-notify` | Command line, messages and notifications |
+| Area | Plugins |
+|------|---------|
+| Plugin manager | lazy.nvim |
+| LSP | nvim-lspconfig, mason.nvim, mason-lspconfig, mason-tool-installer, fidget.nvim, lazydev.nvim, nvim-jdtls, rustaceanvim, crates.nvim |
+| Completion | nvim-cmp (LSP, path, signature help, snippets), LuaSnip, nvim-autopairs |
+| Syntax | nvim-treesitter, -textobjects, -context, VimTeX |
+| Search and files | telescope.nvim (fzf-native, ui-select), neo-tree.nvim |
+| Debug | nvim-dap, nvim-dap-ui, mason-nvim-dap, nvim-nio |
+| Git | gitsigns.nvim, lazygit.nvim, diffview.nvim |
+| Editing | mini.nvim, Comment.nvim, neogen, conform.nvim, todo-comments.nvim |
+| Interface | monokai-pro (tokyonight available), lualine.nvim, bufferline.nvim, noice.nvim, nvim-notify, which-key.nvim, nvim-web-devicons |
+| Environments | nvim-dev-container, remote-sshfs.nvim, remote-lsp.nvim |
+| Libraries | plenary.nvim, nui.nvim |
 
----
+Versions are pinned in `lazy-lock.json`. `:Lazy restore` installs exactly those, `:Lazy update` moves them forward.
 
-## Best Practices Applied
+## Keymap conventions and known overlaps
 
-1. Mnemonic Consistency: Related actions share prefixes
-2. No Conflicts: surround on `s*`, neo-tree splits on `hs`/`vs`
-3. Logical Grouping: Features grouped by category
-4. Mode Awareness: Same keymap can work in multiple modes
-5. Discoverability: Which-key integration for all leader keymaps and surround groups
-
----
-
-## Notes
-
-- Leader Key: `<Space>` is set as the leader key
-- Nerd Font: Some icons require Nerd Font to be installed
-- Which-Key: Press `<leader>` or `s` and wait to see available keymaps
-- Buffer Delete: `mini.bufremove` keeps the window layout
-- Neo-tree Toggle: `\` opens and focuses the panel, or closes it
-- Surround: `search_method = 'cover_or_nearest'` — finds the nearest surrounding even if the cursor is not directly on it
-- Text Objects: `f`, `c`, `o` require a treesitter parser installed for the current language
-
----
-
-*Generated from nvim-config analysis - May 2026*
-
-## Remote development (VM)
-
-`lua/plugins/remote.lua` : sshfs + clangd distant (`<leader>R*`). Voir [docs/remote-vm.md](docs/remote-vm.md).
+- `<leader>` keys are grouped by topic, and each group is named in `lua/plugins/which-key.lua`.
+- `<S-h>` / `<S-l>` replace the native "top / bottom of screen" motions.
+- `s` alone is disabled by mini.surround: use `cl` instead.
+- mini.ai's `an` / `in` ("next" text object) take over Neovim's native node selection in visual mode.
+- In `.tex` buffers, VimTeX's `ac` (command) and `ad` (delimiter) replace the mini.ai class and number objects.
+- `:checkhealth which-key` reports prefix overlaps (`sd` / `sdn`, `gc` / `gcc`, `a` / `an`). They are intentional.
