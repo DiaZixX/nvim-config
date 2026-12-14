@@ -232,6 +232,26 @@ Only while Diffview is open:
 
 See `:help vimtex-default-mappings` for the rest.
 
+### CSV / TSV (in `.csv` and `.tsv` buffers) `<leader>v`
+
+Columns are aligned on screen only: the file is not padded. The `.csv` delimiter (`,` `;` tab `|`) is detected.
+
+| Keymap | Action |
+|--------|--------|
+| `<Tab>` / `<S-Tab>` | Next / previous cell |
+| `<CR>` / `<S-CR>` | Cell below / above |
+| `cif`, `dif`, `yaf`, `vif` | Cell text objects |
+| `<leader>vs` / `<leader>vS` | Sort by column, ascending / descending |
+| `<leader>va` / `<leader>vi` | Insert a column after / before |
+| `<leader>vd` | Delete the column |
+| `<leader>vh` / `<leader>vl` | Move the column left / right |
+| `<leader>vv` | Toggle the column view |
+| `<leader>v?` | Detected delimiter and header |
+
+Sorting keeps the first record in place as the header. For a file without one, run `:CsvViewDisable` then `:CsvViewEnable header_lnum=false`.
+
+`<S-Tab>` and `<S-CR>` need a terminal that sends them distinctly.
+
 ### Dev containers `<leader>D`
 
 | Keymap | Action |
@@ -312,6 +332,7 @@ Each has an `a` (around) and `i` (inside) form.
 | Search and files | telescope.nvim (fzf-native, ui-select), neo-tree.nvim |
 | Debug | nvim-dap, nvim-dap-ui, mason-nvim-dap, nvim-nio |
 | Git | gitsigns.nvim, lazygit.nvim, diffview.nvim |
+| CSV | csvview.nvim |
 | Editing | mini.nvim, Comment.nvim, neogen, conform.nvim, todo-comments.nvim |
 | Interface | monokai-pro (tokyonight available), lualine.nvim, bufferline.nvim, noice.nvim, nvim-notify, which-key.nvim, nvim-web-devicons |
 | Environments | nvim-dev-container, remote-sshfs.nvim, remote-lsp.nvim |

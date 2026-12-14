@@ -64,6 +64,7 @@ return {
                 { '<leader>R', group = '[R]emote (sshfs + LSP)' },
                 { '<leader>s', group = '[S]earch' },
                 { '<leader>t', group = '[T]oggle' },
+                { '<leader>v', group = 'CS[V]' },
                 { '<leader>w', group = '[W]orkspace' },
                 -- Surround (mini.surround, préfixe 's')
                 { 'sa', desc = '[S]urround [A]dd', mode = { 'n', 'x' } },

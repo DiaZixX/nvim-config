@@ -26,6 +26,7 @@ vim.list_extend(plugins, require 'plugins.debug')
 -- ===============================
 vim.list_extend(plugins, require 'plugins.treesitter')
 vim.list_extend(plugins, require 'plugins.latex')
+vim.list_extend(plugins, require 'plugins.csv')
 
 -- ===============================
 -- Telescope (fuzzy finder)
