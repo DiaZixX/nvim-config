@@ -1,15 +1,59 @@
 -- lua/plugins/csv.lua
 -- Édition de CSV / TSV : affichage en colonnes (csvview) + tri et colonnes (util.csv)
 
--- Palette monokai-pro (filtre « pro ») : deux colonnes voisines diffèrent toujours
-local palette = { '#ff6188', '#fc9867', '#ffd866', '#a9dc76', '#78dce8', '#ab9df2' }
+-- Groupes dont on emprunte la couleur au thème actif, par ordre de préférence
+local sources = {
+    'Keyword',
+    '@variable.parameter',
+    'String',
+    'Function',
+    'Type',
+    'Constant',
+    'Special',
+    'PreProc',
+    'Statement',
+    'Identifier',
+    'DiagnosticError',
+    'DiagnosticWarn',
+    'DiagnosticInfo',
+    'DiagnosticHint',
+    'DiagnosticOk',
+}
+
+local function color(group, attr)
+    return vim.api.nvim_get_hl(0, { name = group, link = false })[attr]
+end
+
+-- Jusqu'à 6 couleurs distinctes, sans celles du texte normal et des commentaires
+local function theme_palette()
+    local seen = {}
+    for _, group in ipairs { 'Normal', 'Comment' } do
+        seen[color(group, 'fg') or ''] = true
+    end
+
+    local palette = {}
+    for _, group in ipairs(sources) do
+        local fg = color(group, 'fg')
+        if fg and not seen[fg] then
+            seen[fg] = true
+            palette[#palette + 1] = fg
+            if #palette == 6 then
+                break
+            end
+        end
+    end
+    return palette
+end
 
 local function set_highlights()
-    for i = 0, 8 do
-        vim.api.nvim_set_hl(0, 'CsvViewCol' .. i, { fg = palette[i % #palette + 1] })
+    local palette = theme_palette()
+    if #palette > 0 then
+        for i = 0, 8 do
+            vim.api.nvim_set_hl(0, 'CsvViewCol' .. i, { fg = palette[i % #palette + 1] })
+        end
     end
-    vim.api.nvim_set_hl(0, 'CsvViewHeaderLine', { bg = '#403e41', bold = true })
-    vim.api.nvim_set_hl(0, 'CsvViewDelimiter', { fg = '#5b595c' })
+    vim.api.nvim_set_hl(0, 'CsvViewHeaderLine', { bg = color('CursorLine', 'bg'), bold = true })
+    vim.api.nvim_set_hl(0, 'CsvViewDelimiter', { link = 'Comment' })
 end
 
 local function setup_buffer(buf)
@@ -45,11 +89,12 @@ return {
         'hat0uma/csvview.nvim',
         cmd = { 'CsvViewEnable', 'CsvViewDisable', 'CsvViewToggle', 'CsvViewInfo' },
         init = function()
-            set_highlights()
-            -- `:colorscheme` efface les groupes : on les redéfinit
-            vim.api.nvim_create_autocmd('ColorScheme', {
+            -- Calculé une fois le thème chargé, puis à chaque `:colorscheme`
+            vim.api.nvim_create_autocmd({ 'VimEnter', 'ColorScheme' }, {
                 group = vim.api.nvim_create_augroup('user-csv-colors', { clear = true }),
-                callback = set_highlights,
+                callback = function()
+                    vim.schedule(set_highlights) -- après les réglages du thème
+                end,
             })
 
             vim.api.nvim_create_autocmd('FileType', {
